@@ -124,8 +124,7 @@ Gunakan data uji yang tidak berisi informasi pribadi nyata. Hapus kembali data u
 
 ## Status Proyek
 
-Proyek pengembangan web pribadi dan simulasi antrean layanan kesehatan independen.
-
+Proyek pengembangan web pribadi.
 ## Pengembang
 
 Dikembangkan oleh Jelviska Azania Putri sebagai proyek pengembangan web pribadi.
