@@ -2,7 +2,7 @@
 
 K3 Insight adalah prototipe **Enterprise Safety Management System (ESMS)** untuk mencatat dan memantau aktivitas keselamatan kerja. Aplikasi mencakup data kecelakaan, analisis, penilaian risiko, investigasi, inspeksi, tindakan CAPA, pelatihan, dan laporan.
 
-> **Transparansi data:** 30 catatan kecelakaan pada database pengembangan adalah data simulasi untuk keperluan prototipe, bukan data resmi perusahaan atau BPJS. Catatan tersebut tidak otomatis dimasukkan oleh migration.
+> **Transparansi data:** 30 catatan kecelakaan pada database pengembangan adalah data simulasi untuk keperluan prototipe, bukan data resmi perusahaan. Catatan tersebut tidak otomatis dimasukkan oleh migration.
 
 ## Fitur
 
