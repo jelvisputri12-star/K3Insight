@@ -30,14 +30,6 @@ K3 Insight adalah prototipe **Enterprise Safety Management System (ESMS)** untuk
 
 Ekspor `.xlsx` memerlukan ekstensi PHP `ZipArchive`. Grafik memerlukan koneksi internet untuk memuat Chart.js dari CDN.
 
-## Pratinjau aplikasi
-
-Tangkapan layar berikut berasal dari aplikasi dan database pengembangan. Angka serta catatan kecelakaan yang terlihat merupakan data simulasi.
-
-![Dashboard K3 Insight](docs/screenshots/dashboard.png)
-
-![Halaman laporan K3 Insight](docs/screenshots/reports.png)
-
 ## Persyaratan
 
 - XAMPP dengan Apache, MySQL/MariaDB, dan PHP 8.0+ yang mendukung `PDO MySQL`, `mbstring`, serta `ZipArchive`.
@@ -129,3 +121,11 @@ Gunakan data uji yang tidak berisi informasi pribadi nyata. Hapus kembali data u
 - Pendaftaran publik tidak langsung memberi akses; Administrator harus mengaktifkan akun.
 - Prediksi sengaja tidak ditampilkan jika riwayat data belum mencukupi. Hasil baseline bukan kepastian kejadian.
 - Untuk penggunaan di luar localhost, siapkan kredensial database yang aman, HTTPS, backup/pemulihan database, dan pembatasan akses server.
+
+## Status Proyek
+
+Proyek pengembangan web pribadi dan simulasi antrean layanan kesehatan independen.
+
+## Pengembang
+
+Dikembangkan oleh Jelviska Azania Putri sebagai proyek pengembangan web pribadi.
