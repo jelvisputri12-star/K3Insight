@@ -1,129 +1,130 @@
 # K3 Insight
 
-K3 Insight adalah prototipe **Enterprise Safety Management System (ESMS)** untuk mencatat dan memantau aktivitas keselamatan kerja. Aplikasi mencakup data kecelakaan, analisis, penilaian risiko, investigasi, inspeksi, tindakan CAPA, pelatihan, dan laporan.
+**English** | [Bahasa Indonesia](README.id.md)
 
-> **Transparansi data:** 30 catatan kecelakaan pada database pengembangan adalah data simulasi untuk keperluan prototipe, bukan data resmi perusahaan atau BPJS. Catatan tersebut tidak otomatis dimasukkan oleh migration.
+K3 Insight is a prototype Enterprise Safety Management System (ESMS) for recording and monitoring occupational safety activities. It covers accident records, analytics, risk assessments, investigations, inspections, CAPA, training, and reporting.
 
-## Fitur
+> **Data transparency:** The 30 accident records in the development database are simulated for the prototype. They are not official company data. Database migrations do not automatically insert these records.
 
-- Dashboard dengan ringkasan dan grafik kecelakaan berbasis database.
-- CRUD kecelakaan dengan pencarian, filter, validasi, dan audit log.
-- Analisis kecelakaan berdasarkan periode, keparahan, sektor, dan wilayah.
-- Risk assessment dengan formula `Likelihood × Impact` dan matriks risiko 5×5.
-- Investigasi insiden, analisis 5 Why, dan pencatatan penyebab.
-- CAPA dengan prioritas, tenggat, progres, riwayat status, dan tautan ke investigasi, risk assessment, atau temuan inspeksi.
-- Jadwal inspeksi, checklist yang dapat digunakan ulang, dan temuan aman/tidak aman.
-- Jadwal pelatihan, peserta, kehadiran, penyelesaian, dan riwayat pembaruan peserta.
-- Laporan dengan filter tanggal/kategori dan ekspor PDF, Excel `.xlsx`, serta CSV.
-- Tren kecelakaan aktual. Baseline prediksi rata-rata bergerak 3 bulan hanya ditampilkan setelah tersedia minimal 24 bulan kalender yang lengkap dan 30 kasus pada periode lengkap.
-- Autentikasi dan role Administrator, HSE Manager, HSE Officer, serta Viewer. Pendaftaran publik membuat akun Viewer yang menunggu persetujuan Administrator.
+## Features
 
-## Teknologi
+- Dashboard with summaries and charts based on accident records.
+- Accident record management with search, filters, validation, and audit logs.
+- Accident analysis by period, severity, sector, and region.
+- Risk assessment using `Likelihood × Impact` and a 5×5 risk matrix.
+- Incident investigations, 5 Why analysis, and cause documentation.
+- CAPA priorities, due dates, progress, status history, and links to investigations, risk assessments, or inspection findings.
+- Inspection schedules, reusable checklists, and safe or unsafe findings.
+- Training schedules, participants, attendance, completion, and participant update history.
+- Reports with date and category filters and PDF, Excel `.xlsx`, and CSV exports.
+- Actual accident trends. The three month moving average baseline appears when at least 24 complete calendar months and 30 cases in those months are available.
+- User roles for Administrator, HSE Manager, HSE Officer, and Viewer. Public registrations create Viewer accounts awaiting Administrator approval.
 
-- PHP Native dan PDO
+## Technology
+
+- Native PHP and PDO
 - MySQL/MariaDB
-- HTML5, CSS3, JavaScript
-- Chart.js melalui CDN
-- XAMPP untuk pengembangan lokal
+- HTML5, CSS3, and JavaScript
+- Chart.js via CDN
+- XAMPP for local development
 
-Ekspor `.xlsx` memerlukan ekstensi PHP `ZipArchive`. Grafik dan font eksternal memerlukan koneksi internet karena dimuat dari CDN.
+Excel `.xlsx` export requires the PHP `ZipArchive` extension. Charts require an internet connection to load Chart.js from the CDN.
 
-## Pratinjau aplikasi
+## Screenshots
 
-Tangkapan layar berikut berasal dari aplikasi dan database pengembangan. Angka serta catatan kecelakaan yang terlihat merupakan data simulasi.
+These screenshots come from the application and development database. The numbers and accident records shown are simulated.
 
-![Dashboard K3 Insight](docs/screenshots/dashboard.png)
+![K3 Insight dashboard](docs/screenshots/dashboard.png)
 
-![Halaman laporan K3 Insight](docs/screenshots/reports.png)
+![K3 Insight reports page](docs/screenshots/reports.png)
 
-## Persyaratan
+## Requirements
 
-- XAMPP dengan Apache, MySQL/MariaDB, dan PHP 8.0+ yang mendukung `PDO MySQL`, `mbstring`, serta `ZipArchive`.
-- Browser modern.
-- Koneksi internet untuk memuat Chart.js dan Google Fonts dari CDN.
+- XAMPP with Apache, MySQL/MariaDB, and PHP 8.0 or later with `PDO MySQL`, `mbstring`, and `ZipArchive` support.
+- A modern browser.
+- Internet access to load Chart.js from the CDN.
 
-## Instalasi lokal dengan XAMPP
+## Local installation with XAMPP
 
-1. Salin atau clone proyek ke `C:\xampp\htdocs\K3Insight`.
-2. Jalankan **Apache** dan **MySQL** dari XAMPP Control Panel.
-3. Buka phpMyAdmin di `http://localhost/phpmyadmin` dan buat database bernama `k3_insight_db` dengan charset `utf8mb4`.
-4. Impor setiap migration dari tab **Import**, satu per satu mengikuti urutan pada bagian berikut. Jangan lewati migration `000_core_schema.sql` pada instalasi database baru.
-5. Periksa `config/database.php`. Nilai bawaan untuk XAMPP lokal adalah host `localhost`, database `k3_insight_db`, username `root`, dan password kosong. Sesuaikan dengan konfigurasi mesin Anda. Jangan gunakan password kosong pada server publik.
-6. Buka `http://localhost/K3Insight/`. Pada instalasi pertama, aplikasi mengarahkan ke halaman setup Administrator. Buat username dan kata sandi Administrator.
-7. Setelah masuk, buat data melalui modul aplikasi. Akun yang mendaftar melalui halaman Daftar berstatus menunggu persetujuan sampai diaktifkan Administrator.
+1. Copy or clone the project to `C:\xampp\htdocs\K3Insight`.
+2. Start **Apache** and **MySQL** in the XAMPP Control Panel.
+3. Open phpMyAdmin at `http://localhost/phpmyadmin` and create a database named `k3_insight_db` with the `utf8mb4` charset.
+4. Import each migration individually using the **Import** tab, following the order below. Start with `000_core_schema.sql` for a new database.
+5. Review `config/database.php`. The local XAMPP defaults are host `localhost`, database `k3_insight_db`, username `root`, and an empty password. Adjust these values for your local environment.
+6. Open `http://localhost/K3Insight/`. On the first installation, create the initial Administrator account on the setup page.
+7. Sign in and add records through the application. Accounts created through public registration await Administrator approval.
 
-## Urutan migration
+## Migration order
 
-Jalankan satu per satu sesuai nomor:
+Run the files one at a time in numerical order.
 
-| File | Isi |
+| File | Contents |
 | --- | --- |
-| `database/migrations/000_core_schema.sql` | Tabel sektor, wilayah, kecelakaan, rekomendasi serta data referensi sektor/wilayah |
-| `database/migrations/001_phase1_security.sql` | Role, pengguna, dan audit log |
-| `database/migrations/002_risk_assessments.sql` | Risk assessment |
-| `database/migrations/003_incident_management.sql` | Investigasi, 5 Why, CAPA, dan riwayat CAPA |
-| `database/migrations/004_capa_risk_assessment_link.sql` | Relasi CAPA ke risk assessment |
-| `database/migrations/005_safety_monitoring.sql` | Inspeksi, checklist, temuan, pelatihan, peserta, dan riwayat peserta |
-| `database/migrations/006_capa_inspection_link.sql` | Relasi CAPA ke temuan inspeksi |
-| `database/migrations/007_auth_rate_limits.sql` | Penyimpanan ringkas untuk pembatasan percobaan login dan pendaftaran |
+| `database/migrations/000_core_schema.sql` | Sectors, regions, accidents, recommendations, and sector and region reference data |
+| `database/migrations/001_phase1_security.sql` | Roles, users, and audit logs |
+| `database/migrations/002_risk_assessments.sql` | Risk assessments |
+| `database/migrations/003_incident_management.sql` | Investigations, 5 Why, CAPA, and CAPA history |
+| `database/migrations/004_capa_risk_assessment_link.sql` | CAPA links to risk assessments |
+| `database/migrations/005_safety_monitoring.sql` | Inspections, checklists, findings, training, participants, and participant history |
+| `database/migrations/006_capa_inspection_link.sql` | CAPA links to inspection findings |
+| `database/migrations/007_auth_rate_limits.sql` | Login and registration attempt records |
 
-> Migration menyiapkan skema dan data referensi sektor/wilayah. Migration tidak mengisi kecelakaan simulasi atau data karyawan.
+> Migrations create the schema and sector and region reference data. They do not populate simulated accidents or employee records.
 
-## Peta modul
+## Module flowchart
 
 ```mermaid
 flowchart LR
-    D[Dashboard dan analisis] --> A[Data kecelakaan]
-    A --> I[Investigasi]
-    A --> R[Risk assessment dan matriks]
-    C[Checklist] --> S[Inspeksi K3]
-    S --> F[Temuan inspeksi]
+    D[Dashboard and analytics] --> A[Accident records]
+    A --> I[Investigations]
+    A --> R[Risk assessment and matrix]
+    C[Checklists] --> S[Inspections]
+    S --> F[Inspection findings]
     I --> P[CAPA]
     R --> P
     F --> P
-    T[Pelatihan dan peserta] --> L[Laporan]
+    T[Training and participants] --> L[Reports]
     P --> L
     S --> L
     A --> L
     L --> X[PDF / Excel / CSV]
 ```
 
-Antarmuka memakai sidebar hijau-putih dengan aksen kuning, kartu ringkasan, tabel, filter, dan grafik. Dashboard dan laporan menampilkan data sesuai isi database.
+The interface uses a green and white sidebar, yellow accents, summary cards, tables, filters, and charts. The dashboard and reports display data from the database.
 
-## Struktur proyek
+## Project structure
 
 ```text
 K3Insight/
-├── assets/                 # CSS dan JavaScript/Chart.js
-├── config/                 # Koneksi PDO, autentikasi, konfigurasi risiko
-├── database/migrations/    # Migration SQL bernomor
-├── includes/               # Layout bersama dan query laporan
-├── pages/                  # Halaman modul aplikasi
-├── index.php               # Router dan autentikasi aplikasi
+├── assets/                 # CSS and JavaScript/Chart.js
+├── config/                 # PDO connection, application and risk configuration
+├── database/migrations/    # Numbered SQL migrations
+├── includes/               # Shared layout and report queries
+├── pages/                  # Application module pages
+├── index.php               # Router and application entry point
 ├── login.php
 ├── register.php
-├── report-export.php       # Endpoint PDF, XLSX, CSV
-└── setup.php               # Setup Administrator pertama
+├── report-export.php       # PDF, XLSX, and CSV export endpoint
+└── setup.php               # Initial Administrator setup
 ```
 
-## Pemeriksaan manual
+## Manual checks
 
-Belum ada test suite otomatis. Untuk pemeriksaan dasar setelah instalasi:
+For a basic check after installation
 
-1. Masuk sebagai Administrator dan buat satu catatan kecelakaan.
-2. Coba pencarian/filter, buka detail, edit, lalu hapus catatan uji.
-3. Buat risk assessment dan periksa skor serta kategorinya pada matriks.
-4. Buat inspeksi, tambahkan temuan tidak aman, lalu buat CAPA dari temuan tersebut.
-5. Buat jadwal pelatihan dan uji pencatatan kehadiran peserta.
-6. Uji filter laporan dan buka hasil PDF, `.xlsx`, dan CSV.
-7. Daftarkan akun uji, setujui sebagai Administrator, lalu pastikan Viewer tidak dapat mengubah data.
+1. Sign in as Administrator and create an accident record.
+2. Try search and filters, open the details, edit, and delete the test record.
+3. Create a risk assessment and check its score and category in the matrix.
+4. Create an inspection, add an unsafe finding, and create a CAPA from it.
+5. Schedule training and record participant attendance.
+6. Apply report filters and open the PDF, `.xlsx`, and CSV exports.
+7. Register a test account, approve it as Administrator, and verify that Viewer cannot modify records.
 
-Gunakan data uji yang tidak berisi informasi pribadi nyata. Hapus kembali data uji setelah pemeriksaan.
+Use test data without real personal information. Remove test records after the checks.
 
-## Catatan pengembangan
+## Development notes
 
-- Batas kategori risiko dikonfigurasi terpusat di `config/risk.php`.
-- Akun Administrator awal hanya dapat dibuat ketika tabel pengguna masih kosong.
-- Pendaftaran publik tidak langsung memberi akses; Administrator harus mengaktifkan akun.
-- Prediksi sengaja tidak ditampilkan jika riwayat data belum mencukupi. Hasil baseline bukan kepastian kejadian.
-- Untuk penggunaan di luar localhost, siapkan kredensial database yang aman, HTTPS, backup/pemulihan database, dan pembatasan akses server.
+- Risk category thresholds are configured in `config/risk.php`.
+- The initial Administrator account can only be created when the users table is empty.
+- Public registration requires Administrator approval before access is granted.
+- The forecast is shown only when sufficient history is available. The baseline is a statistical estimate of future cases.
