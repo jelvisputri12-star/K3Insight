@@ -30,14 +30,6 @@ K3 Insight is a prototype Enterprise Safety Management System (ESMS) for recordi
 
 Excel `.xlsx` export requires the PHP `ZipArchive` extension. Charts require an internet connection to load Chart.js from the CDN.
 
-## Screenshots
-
-These screenshots come from the application and development database. The numbers and accident records shown are simulated.
-
-![K3 Insight dashboard](docs/screenshots/dashboard.png)
-
-![K3 Insight reports page](docs/screenshots/reports.png)
-
 ## Requirements
 
 - XAMPP with Apache, MySQL/MariaDB, and PHP 8.0 or later with `PDO MySQL`, `mbstring`, and `ZipArchive` support.
@@ -108,23 +100,10 @@ K3Insight/
 └── setup.php               # Initial Administrator setup
 ```
 
-## Manual checks
+## Project Status
 
-For a basic check after installation
+Personal web development project and independent healthcare queue simulation.
 
-1. Sign in as Administrator and create an accident record.
-2. Try search and filters, open the details, edit, and delete the test record.
-3. Create a risk assessment and check its score and category in the matrix.
-4. Create an inspection, add an unsafe finding, and create a CAPA from it.
-5. Schedule training and record participant attendance.
-6. Apply report filters and open the PDF, `.xlsx`, and CSV exports.
-7. Register a test account, approve it as Administrator, and verify that Viewer cannot modify records.
+## Developer
 
-Use test data without real personal information. Remove test records after the checks.
-
-## Development notes
-
-- Risk category thresholds are configured in `config/risk.php`.
-- The initial Administrator account can only be created when the users table is empty.
-- Public registration requires Administrator approval before access is granted.
-- The forecast is shown only when sufficient history is available. The baseline is a statistical estimate of future cases.
+Developed by Jelviska Azania Putri as a personal web development project.
