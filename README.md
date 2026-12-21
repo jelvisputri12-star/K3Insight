@@ -120,8 +120,7 @@ Use test data that contains no real personal information. Remove the test data a
 
 ## Project Status
 
-Personal web development project and independent healthcare queue simulation.
-
+Personal web development project. 
 ## Developer
 
 Developed by Jelviska Azania Putri as a personal web development project.
