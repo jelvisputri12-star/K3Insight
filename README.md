@@ -100,6 +100,24 @@ K3Insight/
 └── setup.php               # Initial Administrator setup
 ```
 
+## Manual Testing
+No automated test suite is currently available. To perform basic checks after installation
+1. Log in as an Administrator and create an accident record.
+2. Test search and filters, view the details, edit the record, and delete the test record.
+3. Create a risk assessment and verify its score and category in the risk matrix.
+4. Create an inspection, add an unsafe finding, and generate a CAPA from the finding.
+5. Create a training schedule and test participant attendance recording.
+6. Test report filters and open the exported PDF, .xlsx, and CSV files.
+7. Register a test account, approve it as an Administrator, and verify that Viewers cannot modify data.
+Use test data that contains no real personal information. Remove the test data after verification.
+
+## Development Notes
+- Risk category thresholds are centrally configured in config/risk.php.
+- The initial Administrator account can only be created when the users table is empty.
+- Public registration does not grant immediate access. An Administrator must activate the account.
+- Predictions are intentionally withheld when historical data is insufficient. Baseline estimates do not guarantee future events.
+- For deployment beyond localhost, configure secure database credentials, HTTPS, database backup and recovery, and server access restrictions.
+
 ## Project Status
 
 Personal web development project and independent healthcare queue simulation.
